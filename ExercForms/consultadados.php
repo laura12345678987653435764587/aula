@@ -4,12 +4,11 @@ include_once("conbd.php");
 
 $dados = ConsultaDadosUsuarios();
 
- print_r($dados);
 
 ?>
 <?php
 session_start();
-if (isset($_SESSION['usuario'])) {
+if (!isset($_SESSION['usuario'])) {
     header('location:login.php');
 }
 ?>
@@ -31,13 +30,13 @@ if (isset($_SESSION['usuario'])) {
         <img src="../img/reirei2.png" height="50px" alt="">
         <a class="navbar-brand text-light">Consulta de dados</a>
         <form class="d-flex" role="search">
-        <h5 class="text-light">Nome usuário</h5>
+        <h5 class="text-light"><?php echo $_SESSION['nome']?></h5>
         <a class= "btn btn-outline-success mx-2 text-light" href="sair.php">Sair</a>
         </form>
         
         
     <div>
-     <nav>
+</nav>
         </div>
         <div class = "container">
             <table class="table table-hover">

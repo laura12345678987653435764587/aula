@@ -1,15 +1,18 @@
 <?php
+session_start();
 
-echo $_GET['id'];
 
-if (!empty($_GET['id'] and $_GET['tp'] == 'excluir')) {
-    ExcluirUsuario($_GET['id']);
-
-} elseif (!empty($_GET['id'] and $_GET['tp'] == 'alterar')) {
-    CarregarAlteracao($_GET['id']);
+if (!empty($_GET['tp'])) {
+    if (!empty($_GET['id']) and $_GET['tp'] == 'excluir') {
+        ExcluirUsuario($_GET['id']);
+    
+    } elseif (!empty($_GET['id']) and $_GET['tp'] == 'alterar') {
+        CarregarAlteracao($_GET['id']);
+    
+    } elseif ($_GET['tp'] == 'concluiralteracao' and !empty($_SESSION['id_alterar'])) {
+        UpdateDados($_SESSION['id_alterar'], $_POST);
+    }
 }
-
-
 
 function ConectaBD() {
     $pdo = new PDO('mysql:host=localhost;dbname=bdaula','root','');
@@ -44,9 +47,45 @@ function ExcluirUsuario($id){
 }
 
 function CarregarAlteracao($id){
-    session_start();
     $_SESSION['id_alterar'] = $id;
     
     header('location:formupdate.php');
+}
+
+function UpdateDados($id, $dados) {
+    $pdo= ConectaBD();
+    $sql = $pdo->prepare("UPDATE `usuarios` SET 
+                                                nome=?,
+                                                end=?,
+                                                num=?,
+                                                bairro=?,
+                                                cidade=?,
+                                                cep=?,
+                                                estado=?,
+                                                datanasc=?,
+                                                rg=?,
+                                                cpf=?,
+                                                email=?,
+                                                tel=?
+                                                        WHERE id=?");
+    $sql->execute(array($dados['nome'],
+                        $dados['end'],
+                        $dados['num'],
+                        $dados['bairro'],
+                        $dados['cidade'],
+                        $dados['cep'],
+                        $dados['estado'],
+                        $dados['datanasc'],
+                        $dados['rg'],
+                        $dados['cpf'],
+                        $dados['email'],
+                        $dados['tel'],
+                        $id));
+
+    $_SESSION['id_alterar'] = "";
+    $_SESSION['valida'] = "<div class='alert alert-primary mt-5' role='alert'>
+                                Dados alterados com sucesso!
+                            </div>";
+    header("location:apdaite.php");
 }
 ?>

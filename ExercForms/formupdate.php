@@ -1,5 +1,4 @@
 <?php
-session_start();
 
 include_once('conbd.php');
 $dados = ConsultaDadosId($_SESSION['id_alterar']);
@@ -20,7 +19,7 @@ print_r($dados);
     <div class="container">
         <h1>Alteração de Dados</h1>
         <p>Altere suas informações:</p>
-        <form action="dados.php" method="post">
+        <form action="conbd.php?tp=concluiralteracao" method="post">
             <!-- Criação da primeira linha -->
             <div class="row">
                 <!-- criação da primeira coluna ocupando todo o espaço = 12 -->

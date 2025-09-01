@@ -1,6 +1,6 @@
 <?php
 session_start();
-if (isset($_SESSION['usuario'])) {
+if (!isset($_SESSION['usuario'])) {
     header('location:login.php');
 }
 ?>
@@ -22,7 +22,7 @@ if (isset($_SESSION['usuario'])) {
         <img src="../img/reirei2.png" height="50px" alt="">
         <a class="navbar-brand text-light">Área de administração</a>
         <form class="d-flex" role="search">
-        <h5 class="text-light">Nome usuário</h5>
+        <h5 class="text-light"><?php echo $_SESSION['nome']?></h5>
         <a class= "btn btn-outline-success mx-2 text-light" href="sair.php">Sair</a>
         </form>
     </div>

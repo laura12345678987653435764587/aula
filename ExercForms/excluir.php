@@ -64,8 +64,7 @@ if (isset($_SESSION['usuario'])) {
 
                 
                 ?>
-  
-
+                
             </table>
 
         </div>
